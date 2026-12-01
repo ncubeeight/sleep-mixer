@@ -16,6 +16,8 @@ The installed app is named **Sleep Mixer**. The Xcode project and bundle identif
 
 Positive EQ gains reserve additional playback/export headroom. Export also reduces peaks above −1 dBFS without boosting quiet audio. Headroom is not a live limiter or a headphone-volume limit. Presets are subjective starting points; there is no universal ASMR optimization.
 
+Below the Studio player, choose **Loop Clip** to repeat the whole recording or **Select Loop** to repeat a section. Adjust the start/end sliders or use **Set start here** and **Set end here** at the playhead. The waveform highlights the selected range, and seeking stays within it while Select Loop is active. Choose **Off** to stop repeating. Changing recordings resets the loop. All sound adjustments remain active; exports still contain the complete recording once.
+
 ## Open and build
 
 Open `Hush.xcodeproj` in Xcode, choose the Hush scheme and your iPhone, then Run (⌘R). The project is configured with the development team selected in Xcode during setup. For another developer, select your own team under Signing & Capabilities and use a unique bundle identifier. Xcode may require phone trust, Developer Mode, and signing setup.
@@ -24,11 +26,12 @@ The checked-in Xcode project opens without extra dependencies. `project.yml` is 
 
 ## Validation
 
-Build 14 was successfully built, installed and launched on the connected iPhone, and all 14 `HushTests` tests passed on that iPhone on November 30, 2026, with zero failures. Tests cover:
+Build 15 was successfully built and all 17 `HushTests` tests passed on the connected iPhone on December 1, 2026, with zero failures. Tests cover:
 
 - Six analyzer tests: bright/bass-heavy suggestions, silence, cancellation, custom limits, preserved non-EQ settings, sample-rate/coverage handling, and stereo phase/loudness invariance.
 - Original audio pipeline: settings persistence, mono/stereo inspection, 16-bit WAV, neutral signal preservation, EQ, reverb tail, peak bounds and invalid files.
 - New playback/export tests: legacy profile migration, pitch/speed locks and coupling limits, all nine presets, measured pitch and duration at five speed/pitch combinations, processed mono/stereo AAC MP4 with no video track, cancelled export cleanup, maximum-strength Room/Hall/Concert Hall reverb, and measured echo timing/decay.
+- Loop tests: exact stereo selection repeats from a partial first pass, buffered and streaming playback, refill beyond the initially queued segments, cancellation, selection/seek bounds, and reset when changing recordings.
 
 Run these tests with Product → Test (⌘U).
 

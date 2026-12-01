@@ -18,6 +18,12 @@ In Studio or Library, choose **Import audio** and select a compatible mono or st
 
 Choose a preset, then change the sliders while listening. Pitch and speed can move independently using their “Keep fixed” switches. Room, Hall, and Concert Hall select a reverb character and suggested amount. The Echo decay slider below Echo controls how long repeats linger. Echo spacing is in Settings.
 
+## Looping a clip
+
+Under the Studio player, choose **Loop Clip** to repeat the whole recording. Choose **Select Loop** to show start/end sliders and highlight the repeated section on the waveform. **Set start here** and **Set end here** mark the current playback position. Selected sections have a minimum length of 0.25 seconds, or the whole recording if it is shorter. Choose **Off** to return to normal playback. Importing or selecting a different recording resets looping. EQ and other sound adjustments continue to apply.
+
+Looping affects listening only; exports contain the full recording once.
+
 ## Exporting
 
 Choose **Export audio**, then WAV or MP4. MP4 exports contain AAC audio without video. Both formats include the current adjustments, and exports with reverb or echo include a decay tail. Choose Save to Files or your preferred destination in the share sheet.

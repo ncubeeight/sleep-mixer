@@ -10,6 +10,7 @@
 		057CFFB4C896EA44A43305D4 /* AnalysisChecks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25DF49D45C134B743775537A /* AnalysisChecks.swift */; };
 		1E2A72DA2055C0D68C136165 /* HushApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8971AB86CEFFE887ADBA66AF /* HushApp.swift */; };
 		2E87B0A11C872B94CB68C93D /* PitchSpeedControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 630C8CB7F87B0C0DD4818944 /* PitchSpeedControls.swift */; };
+		3A1CAC5925646BB2A7D0B0F0 /* LoopChecks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81A8F5BD562B64A154DD8EB6 /* LoopChecks.swift */; };
 		4E517224BE340029DDAF0180 /* AudioExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 991987C50D7501C2160338A9 /* AudioExport.swift */; };
 		6BC66481F894E4293A4CBA8E /* BrandedHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01F4575C8361131123DA5EAB /* BrandedHeader.swift */; };
 		75EA75C834309C805DAB970C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E51BBE1652700C0F1667BB41 /* PrivacyInfo.xcprivacy */; };
@@ -18,11 +19,13 @@
 		A68C4E1ABE91E6567F036512 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCB2383CFC25C013053A8682 /* RootView.swift */; };
 		BAA97070F42C77E9E1A2CD6B /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 877F5F18F199E516E7E2F5D6 /* LibraryView.swift */; };
 		BD223FBBACCFD3693D78A2AE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 18DF4594C7A18174F76068FA /* Assets.xcassets */; };
+		BE33642DECE6C4DC2D51D069 /* PlaybackLoop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FDEAF058EAF43C3989768A4 /* PlaybackLoop.swift */; };
 		C0A5D29253BFDEBF043EA257 /* LibraryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CDCB26879221A9643E21A09 /* LibraryStore.swift */; };
 		D02BB469EFF6C41EC93446DE /* AudioChecks.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C3A5BEFF5DE473A7609D27 /* AudioChecks.swift */; };
 		DAEB0611F17F7B12B87F37E2 /* SuggestionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462262F937C8903332FB55B3 /* SuggestionView.swift */; };
 		E67195A1C67D1FD3A1267964 /* SoundProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16FD6EEA9408251494557141 /* SoundProfile.swift */; };
 		ED440066794E118889557DDF /* AudioGraph.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80B895768216962E4DD3E872 /* AudioGraph.swift */; };
+		F63B8641AA497445228B555A /* LoopControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AFA54EBD71B3DBA25CE54DD /* LoopControls.swift */; };
 		F902568F02918E0A543A39E8 /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2490225A1F7A1A5EA1110997 /* AudioPlayer.swift */; };
 		FE59129D2D29395056C7184A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC41D757736A41190A074E5 /* SettingsView.swift */; };
 /* End PBXBuildFile section */
@@ -44,13 +47,16 @@
 		2490225A1F7A1A5EA1110997 /* AudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
 		25DF49D45C134B743775537A /* AnalysisChecks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisChecks.swift; sourceTree = "<group>"; };
 		462262F937C8903332FB55B3 /* SuggestionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggestionView.swift; sourceTree = "<group>"; };
+		4FDEAF058EAF43C3989768A4 /* PlaybackLoop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackLoop.swift; sourceTree = "<group>"; };
 		601F33C41582BA8E40D11821 /* AudioAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioAnalysis.swift; sourceTree = "<group>"; };
 		630C8CB7F87B0C0DD4818944 /* PitchSpeedControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PitchSpeedControls.swift; sourceTree = "<group>"; };
 		664D0852F7C4BB53CCD3F928 /* Hush.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Hush.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		80B895768216962E4DD3E872 /* AudioGraph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioGraph.swift; sourceTree = "<group>"; };
+		81A8F5BD562B64A154DD8EB6 /* LoopChecks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoopChecks.swift; sourceTree = "<group>"; };
 		877F5F18F199E516E7E2F5D6 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
 		88D5F1E34276D7F28423D584 /* HushTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HushTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8971AB86CEFFE887ADBA66AF /* HushApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushApp.swift; sourceTree = "<group>"; };
+		8AFA54EBD71B3DBA25CE54DD /* LoopControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoopControls.swift; sourceTree = "<group>"; };
 		991987C50D7501C2160338A9 /* AudioExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioExport.swift; sourceTree = "<group>"; };
 		9AB8DFF796BBD9EF5E24F5F9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		9CDCB26879221A9643E21A09 /* LibraryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStore.swift; sourceTree = "<group>"; };
@@ -67,6 +73,7 @@
 			children = (
 				25DF49D45C134B743775537A /* AnalysisChecks.swift */,
 				C5C3A5BEFF5DE473A7609D27 /* AudioChecks.swift */,
+				81A8F5BD562B64A154DD8EB6 /* LoopChecks.swift */,
 				FE12F7842A3B6D0912C985CF /* PlaybackExportChecks.swift */,
 			);
 			path = Tests;
@@ -94,7 +101,9 @@
 				9AB8DFF796BBD9EF5E24F5F9 /* Info.plist */,
 				9CDCB26879221A9643E21A09 /* LibraryStore.swift */,
 				877F5F18F199E516E7E2F5D6 /* LibraryView.swift */,
+				8AFA54EBD71B3DBA25CE54DD /* LoopControls.swift */,
 				630C8CB7F87B0C0DD4818944 /* PitchSpeedControls.swift */,
+				4FDEAF058EAF43C3989768A4 /* PlaybackLoop.swift */,
 				E51BBE1652700C0F1667BB41 /* PrivacyInfo.xcprivacy */,
 				CCB2383CFC25C013053A8682 /* RootView.swift */,
 				9FC41D757736A41190A074E5 /* SettingsView.swift */,
@@ -216,7 +225,9 @@
 				1E2A72DA2055C0D68C136165 /* HushApp.swift in Sources */,
 				C0A5D29253BFDEBF043EA257 /* LibraryStore.swift in Sources */,
 				BAA97070F42C77E9E1A2CD6B /* LibraryView.swift in Sources */,
+				F63B8641AA497445228B555A /* LoopControls.swift in Sources */,
 				2E87B0A11C872B94CB68C93D /* PitchSpeedControls.swift in Sources */,
+				BE33642DECE6C4DC2D51D069 /* PlaybackLoop.swift in Sources */,
 				A68C4E1ABE91E6567F036512 /* RootView.swift in Sources */,
 				FE59129D2D29395056C7184A /* SettingsView.swift in Sources */,
 				E67195A1C67D1FD3A1267964 /* SoundProfile.swift in Sources */,
@@ -230,6 +241,7 @@
 			files = (
 				057CFFB4C896EA44A43305D4 /* AnalysisChecks.swift in Sources */,
 				D02BB469EFF6C41EC93446DE /* AudioChecks.swift in Sources */,
+				3A1CAC5925646BB2A7D0B0F0 /* LoopChecks.swift in Sources */,
 				A0C262E6BCED11408B6405C9 /* PlaybackExportChecks.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -250,7 +262,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 14;
+				CURRENT_PROJECT_VERSION = 15;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Hush/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Sleep Mixer";
@@ -417,7 +429,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 14;
+				CURRENT_PROJECT_VERSION = 15;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Hush/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Sleep Mixer";

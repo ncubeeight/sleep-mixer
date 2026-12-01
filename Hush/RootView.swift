@@ -218,7 +218,7 @@ struct PlayerCard: View {
                 Spacer()
                 Image(systemName: "headphones").font(.title2).foregroundStyle(Palette.mint)
             }
-            Waveform(peaks: recording.waveform, fraction: player.duration > 0 ? player.position / player.duration : 0).frame(height: 64).accessibilityHidden(true)
+            Waveform(peaks: recording.waveform, fraction: player.duration > 0 ? player.position / player.duration : 0, selection: player.loopMode == .selection && player.duration > 0 ? (player.loopStart / player.duration)...(player.loopEnd / player.duration) : nil).frame(height: 64).accessibilityHidden(true)
             VStack(spacing: 2) {
                 Slider(value: Binding(get: { scrubbing ? scrubPosition : player.position }, set: { scrubPosition = $0 }), in: 0...max(player.duration, 0.01), onEditingChanged: { editing in
                     if editing { scrubPosition = player.position; scrubbing = true }
@@ -236,6 +236,7 @@ struct PlayerCard: View {
                 Button { seek(15) } label: { Image(systemName: "goforward.15").font(.title2).frame(width: 44, height: 44) }.accessibilityLabel("Forward 15 seconds")
                 Spacer(minLength: 0)
             }.frame(maxWidth: .infinity).foregroundStyle(Palette.mint)
+            LoopControls(player: player, store: store)
             Picker("Compare sound", selection: $player.bypass) {
                 Text("Adjusted").tag(false)
                 Text("Original").tag(true)
@@ -251,6 +252,7 @@ struct PlayerCard: View {
 struct Waveform: View {
     let peaks: [Float]
     let fraction: Double
+    var selection: ClosedRange<Double>? = nil
     var body: some View {
         GeometryReader { geo in
             Canvas { context, size in
@@ -258,7 +260,13 @@ struct Waveform: View {
                 for (index, peak) in peaks.enumerated() {
                     let height = max(3, CGFloat(peak) * size.height)
                     let rect = CGRect(x: CGFloat(index) * width, y: (size.height - height) / 2, width: max(1, width - 2), height: height)
-                    context.fill(Path(roundedRect: rect, cornerRadius: 2), with: .color(Double(index) / Double(max(1, peaks.count)) <= fraction ? Palette.mint : Palette.mint.opacity(0.22)))
+                    let progress = Double(index) / Double(max(1, peaks.count))
+                    let inside = selection?.contains(progress) ?? true
+                    context.fill(Path(roundedRect: rect, cornerRadius: 2), with: .color(Palette.mint.opacity(inside ? (progress <= fraction ? 1 : 0.35) : 0.08)))
+                }
+                if let selection {
+                    let rect = CGRect(x: size.width * selection.lowerBound, y: 0, width: size.width * (selection.upperBound - selection.lowerBound), height: size.height)
+                    context.stroke(Path(rect), with: .color(Palette.mint.opacity(0.8)), lineWidth: 1)
                 }
             }.frame(width: geo.size.width, height: geo.size.height)
         }
