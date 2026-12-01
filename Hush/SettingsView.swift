@@ -19,7 +19,12 @@ struct SettingsView: View {
                     Text("High-pass filter: reduces content below the selected cutoff.").font(.caption).foregroundStyle(Palette.muted)
                 }
                 Section("Ambience range") {
-                    labeledSlider("Maximum wet mix", value: profileBinding(\.ambienceMax), range: 1...50, display: "\(Int(store.profile.ambienceMax))%")
+                    labeledSlider("Maximum wet mix", value: profileBinding(\.ambienceMax), range: 1...100, display: "\(Int(store.profile.ambienceMax))%")
+                }
+                Section("Echo timing & repeats") {
+                    labeledSlider("Echo spacing", value: profileBinding(\.echoDelay), range: 0.05...1, display: "\(Int(store.profile.echoDelay * 1000)) ms")
+                    labeledSlider("Repeat strength", value: profileBinding(\.echoFeedback), range: 0...70, display: "\(Int(store.profile.echoFeedback))%")
+                    Text("Longer spacing separates the echoes. Repeat strength controls how much of each echo feeds the next; 0% gives a single echo.").font(.caption).foregroundStyle(Palette.muted)
                 }
                 Section {
                     if store.presets.isEmpty { Text("Save a sound from Studio to find it here.").foregroundStyle(Palette.muted) }
@@ -32,9 +37,13 @@ struct SettingsView: View {
                 } header: { Text("Saved presets") } footer: { Text("Saved presets restore the complete profile, including all frequency and effect ranges.") }
                 Section("Export & listening") {
                     Label("WAV or MP4 (AAC audio)", systemImage: "waveform")
-                    Text("Both formats include EQ, rumble filtering, pitch, speed, output level and ambience. Speed changes the export duration. Ambience adds a two-second tail. WAV preserves the original sample rate; MP4 uses AAC audio at up to 48 kHz and has no video track. Peaks above −1 dBFS are reduced; quiet recordings are never automatically boosted.").font(.footnote).foregroundStyle(Palette.muted)
+                    Text("Both formats include EQ, rumble filtering, pitch, speed, output level, reverb and echo. Speed changes the export duration. Reverb and echo add a decay tail. WAV preserves the original sample rate; MP4 uses AAC audio at up to 48 kHz and has no video track. Peaks above −1 dBFS are reduced; quiet recordings are never automatically boosted.").font(.footnote).foregroundStyle(Palette.muted)
                     Text("EQ boost headroom is applied during playback and export. This is not a volume limiter. Your iPhone and headphone volume still control listening loudness.").font(.footnote).foregroundStyle(Palette.muted)
                     Text("Presets are subjective starting points, not a promise of a particular ASMR response.").font(.footnote).foregroundStyle(Palette.muted)
+                }
+                Section("About Sleep Mixer") {
+                    Link("Privacy policy", destination: URL(string: "https://ncubeeight.github.io/sleep-mixer/privacy/")!)
+                    Link("Support", destination: URL(string: "https://ncubeeight.github.io/sleep-mixer/support/")!)
                 }
                 Section {
                     Button("Restore default sound & ranges", role: .destructive) { resetting = true }

@@ -140,7 +140,24 @@ struct StudioView: View {
                         }
                         Divider()
                         labeledSlider("Room Ambiance", value: profileBinding(\.ambience), range: 0...store.profile.ambienceMax, display: "\(Int(store.profile.ambience))%")
-                        Text("A subtle room reverb. Keep low to preserve the recording’s natural intimacy.").font(.caption).foregroundStyle(Palette.muted)
+                        HStack(alignment: .top, spacing: 8) {
+                            ForEach(ReverbSpace.allCases) { space in
+                                Button {
+                                    store.changeProfile { $0.selectSpace(space) }
+                                } label: {
+                                    VStack(spacing: 4) {
+                                        Text(space.title).font(.caption.weight(.semibold))
+                                        Text("\(Int(space.suggestedMix))%").font(.caption2)
+                                    }.frame(maxWidth: .infinity).padding(.vertical, 10)
+                                        .background(store.profile.reverbSpace == space ? Palette.mint.opacity(0.15) : Palette.background, in: RoundedRectangle(cornerRadius: 10))
+                                }.buttonStyle(.plain).foregroundStyle(Palette.mint)
+                            }
+                        }
+                        Text("\(store.profile.reverbSpace.title) character · 0% is dry, 100% is fully reverberated. Suggestions respect your maximum in Settings.")
+                            .font(.caption).foregroundStyle(Palette.muted)
+                        Divider()
+                        labeledSlider("Echo", value: profileBinding(\.echoAmount), range: 0...100, display: "\(Int(store.profile.echoAmount))%")
+                        Text("Distinct repeating sounds. Adjust echo spacing and repeats in Settings.").font(.caption).foregroundStyle(Palette.muted)
                         Divider()
                         labeledSlider("Output level", value: profileBinding(\.outputDB), range: -24...0, display: store.profile.outputDB.decibels)
                         Text("An extra \(String(format: "%.1f", store.profile.headroomDB)) dB of headroom is reserved for EQ boosts.").font(.caption).foregroundStyle(Palette.muted)

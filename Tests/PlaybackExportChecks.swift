@@ -69,7 +69,7 @@ final class PlaybackExportChecks: XCTestCase {
         json["bands"] = bands; json["ambienceMax"] = 25
         let migrated = try JSONDecoder().decode(SoundProfile.self, from: JSONSerialization.data(withJSONObject: json))
         XCTAssertEqual(migrated.bands.map(\.gainMax), [24, 24, 24])
-        XCTAssertEqual(migrated.ambienceMax, 50)
+        XCTAssertEqual(migrated.ambienceMax, 100)
         XCTAssertEqual(migrated.bands[0].gain, 4); XCTAssertEqual(migrated.ambience, 12)
         XCTAssertEqual(migrated.pitchSemitones, 0); XCTAssertEqual(migrated.playbackRate, 1)
         p.setPitch(5); XCTAssertEqual(p.playbackRate, 1)
@@ -122,6 +122,53 @@ final class PlaybackExportChecks: XCTestCase {
             XCTAssertEqual(CMFormatDescriptionGetMediaSubType(try XCTUnwrap(descriptions.first)), kAudioFormatMPEG4AAC)
             try checkTone(output, duration: 2.5, frequencies: channels == 1 ? [220] : [220, 330])
         }
+    }
+
+    func testReverbSpacesAndFullRange() throws {
+        let dir = try folder(); defer { try? FileManager.default.removeItem(at: dir) }
+        let input = try tone(in: dir)
+        var p = flat
+        for space in ReverbSpace.allCases {
+            p.selectSpace(space)
+            XCTAssertEqual(p.ambience, space.suggestedMix)
+            p.ambience = 100
+            let output = dir.appendingPathComponent(space.rawValue + ".wav")
+            try AudioFiles.export(input: input, destination: output, profile: p, progress: { _ in })
+            let file = try AVAudioFile(forReading: output)
+            XCTAssertEqual(Double(file.length) / file.processingFormat.sampleRate, 2 + space.tailSeconds, accuracy: 0.001)
+            let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length))!
+            try file.read(into: buffer)
+            var peak: Float = 0
+            for n in 0..<Int(buffer.frameLength) { let sample = buffer.floatChannelData![0][n]; XCTAssertTrue(sample.isFinite); peak = max(peak, abs(sample)) }
+            XCTAssertGreaterThan(peak, 0.01); XCTAssertLessThanOrEqual(peak, 0.892)
+        }
+        p.ambienceMax = 40; p.selectSpace(.concertHall); XCTAssertEqual(p.ambience, 40)
+        XCTAssertEqual(try JSONDecoder().decode(SoundProfile.self, from: JSONEncoder().encode(p)), p)
+    }
+
+    func testEchoProducesSpacedDecayingRepeats() throws {
+        let dir = try folder(); defer { try? FileManager.default.removeItem(at: dir) }
+        let input = dir.appendingPathComponent("impulse.wav")
+        let format = AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 1)!
+        let source = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 48000)!
+        source.frameLength = 48000
+        for n in 0..<48000 { source.floatChannelData![0][n] = n == 4800 ? 0.5 : 0 }
+        do { let file = try AVAudioFile(forWriting: input, settings: format.settings); try file.write(from: source) }
+        var p = flat; p.echoAmount = 100; p.echoDelay = 0.25; p.echoFeedback = 50
+        let output = dir.appendingPathComponent("echo.wav")
+        try AudioFiles.export(input: input, destination: output, profile: p, progress: { _ in })
+        let file = try AVAudioFile(forReading: output)
+        XCTAssertEqual(Double(file.length) / 48000, 1 + p.effectTailSeconds, accuracy: 0.001)
+        let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length))!
+        try file.read(into: buffer)
+        func peak(around seconds: Double) -> Float {
+            let center = Int(seconds * 48000)
+            return (max(0, center - 100)..<min(Int(buffer.frameLength), center + 500)).map { abs(buffer.floatChannelData![0][$0]) }.max() ?? 0
+        }
+        XCTAssertLessThan(peak(around: 0.1), 0.001, "Fully wet echo must omit the dry impulse")
+        let first = peak(around: 0.35), second = peak(around: 0.60)
+        XCTAssertGreaterThan(first, 0.02); XCTAssertGreaterThan(second, 0.01); XCTAssertLessThan(second, first)
+        XCTAssertEqual(try JSONDecoder().decode(SoundProfile.self, from: JSONEncoder().encode(p)), p)
     }
 
     func testCancelledExportRemovesPartialFiles() async throws {

@@ -23,6 +23,14 @@ struct ToneBand: Codable, Identifiable, Equatable {
     }
 }
 
+enum ReverbSpace: String, Codable, CaseIterable, Identifiable {
+    case room, hall, concertHall
+    var id: String { rawValue }
+    var title: String { switch self { case .room: return "Room"; case .hall: return "Hall"; case .concertHall: return "Concert Hall" } }
+    var suggestedMix: Double { switch self { case .room: return 25; case .hall: return 60; case .concertHall: return 100 } }
+    var tailSeconds: Double { switch self { case .room: return 2; case .hall: return 4; case .concertHall: return 6 } }
+}
+
 struct SoundProfile: Codable, Equatable {
     var bands: [ToneBand] = [
         ToneBand(id: "warmth", title: "Warmth", subtitle: "Body & low-end texture", frequency: 160, frequencyMin: 60, frequencyMax: 500, gain: 1.5),
@@ -34,20 +42,25 @@ struct SoundProfile: Codable, Equatable {
     var rumbleMin: Double = 20
     var rumbleMax: Double = 180
     var ambience: Double = 4
-    var ambienceMax: Double = 50
+    var ambienceMax: Double = 100
+    var reverbSpace: ReverbSpace = .room
+    var echoAmount: Double = 0
+    var echoDelay: Double = 0.25
+    var echoFeedback: Double = 25
     var outputDB: Double = -6
 
     var pitchSemitones: Double = 0
     var playbackRate: Double = 1
     var holdSpeedWhenPitchChanges = true
     var holdPitchWhenSpeedChanges = true
-    var schemaVersion = 2
+    var schemaVersion = 3
 
     init() {}
 
     enum CodingKeys: String, CodingKey {
         case bands, rumbleEnabled, rumbleFrequency, rumbleMin, rumbleMax
         case ambience, ambienceMax, outputDB, pitchSemitones, playbackRate
+        case reverbSpace, echoAmount, echoDelay, echoFeedback
         case holdSpeedWhenPitchChanges, holdPitchWhenSpeedChanges, schemaVersion
     }
 
@@ -61,6 +74,10 @@ struct SoundProfile: Codable, Equatable {
         rumbleMax = try c.decodeIfPresent(Double.self, forKey: .rumbleMax) ?? rumbleMax
         ambience = try c.decodeIfPresent(Double.self, forKey: .ambience) ?? ambience
         ambienceMax = try c.decodeIfPresent(Double.self, forKey: .ambienceMax) ?? ambienceMax
+        reverbSpace = try c.decodeIfPresent(ReverbSpace.self, forKey: .reverbSpace) ?? .room
+        echoAmount = try c.decodeIfPresent(Double.self, forKey: .echoAmount) ?? 0
+        echoDelay = try c.decodeIfPresent(Double.self, forKey: .echoDelay) ?? 0.25
+        echoFeedback = try c.decodeIfPresent(Double.self, forKey: .echoFeedback) ?? 25
         outputDB = try c.decodeIfPresent(Double.self, forKey: .outputDB) ?? outputDB
         pitchSemitones = try c.decodeIfPresent(Double.self, forKey: .pitchSemitones) ?? 0
         playbackRate = try c.decodeIfPresent(Double.self, forKey: .playbackRate) ?? 1
@@ -69,8 +86,8 @@ struct SoundProfile: Codable, Equatable {
         if (try c.decodeIfPresent(Int.self, forKey: .schemaVersion) ?? 1) < 2 {
             // Expand existing profiles and saved presets without changing their sound.
             for i in bands.indices { bands[i].gainMax = 24 }
-            ambienceMax = 50
         }
+        if (try c.decodeIfPresent(Int.self, forKey: .schemaVersion) ?? 1) < 3 { ambienceMax = 100 }
         validate()
     }
 
@@ -96,6 +113,18 @@ struct SoundProfile: Codable, Equatable {
         validate()
     }
 
+    mutating func selectSpace(_ space: ReverbSpace) {
+        reverbSpace = space
+        ambience = min(ambienceMax, space.suggestedMix)
+    }
+
+    var effectTailSeconds: Double {
+        let reverbTail = ambience > 0 ? reverbSpace.tailSeconds : 0
+        guard echoAmount > 0 else { return reverbTail }
+        let repeats = echoFeedback > 0 ? ceil(log(0.001) / log(echoFeedback / 100)) + 1 : 1
+        return reverbTail + echoDelay * repeats
+    }
+
     static let defaults = SoundProfile()
     var headroomDB: Double { bands.reduce(0) { $0 + max(0, $1.gain) } }
 
@@ -112,7 +141,10 @@ struct SoundProfile: Codable, Equatable {
         rumbleMin = rumbleMin.finiteClamped(20...190, fallback: 20)
         rumbleMax = rumbleMax.finiteClamped((rumbleMin + 10)...300, fallback: 180)
         rumbleFrequency = rumbleFrequency.finiteClamped(rumbleMin...rumbleMax, fallback: 45)
-        ambienceMax = ambienceMax.finiteClamped(1...50, fallback: 50)
+        ambienceMax = ambienceMax.finiteClamped(1...100, fallback: 100)
+        echoAmount = echoAmount.finiteClamped(0...100, fallback: 0)
+        echoDelay = echoDelay.finiteClamped(0.05...1, fallback: 0.25)
+        echoFeedback = echoFeedback.finiteClamped(0...70, fallback: 25)
         ambience = ambience.finiteClamped(0...ambienceMax, fallback: 4)
         outputDB = outputDB.finiteClamped(-24...0, fallback: -6)
     }
@@ -123,6 +155,8 @@ struct SoundProfile: Codable, Equatable {
             bands[index].frequency = preset.frequencies[index]
         }
         ambience = preset.ambience
+        reverbSpace = .room
+        echoAmount = 0
         pitchSemitones = preset.pitch
         playbackRate = preset.speed
         validate()

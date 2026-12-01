@@ -16,7 +16,7 @@ final class AudioChecks: XCTestCase {
         settings.bands[0].frequencyMin = 50_000
         settings.bands[0].frequencyMax = -1
         settings.bands[0].gain = 99
-        settings.ambience = 90
+        settings.ambience = 200
         settings.outputDB = .nan
         settings.validate()
         Self.require(settings.bands[0].frequencyMin < settings.bands[0].frequencyMax, "Frequency bounds inverted")

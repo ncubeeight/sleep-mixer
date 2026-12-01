@@ -7,6 +7,8 @@ final class AudioGraph {
     let timePitch = AVAudioUnitTimePitch()
     let equalizer = AVAudioUnitEQ(numberOfBands: 4)
     let reverb = AVAudioUnitReverb()
+    let delay = AVAudioUnitDelay()
+    private var appliedSpace: ReverbSpace = .room
     let sampleRate: Double
 
     init(format: AVAudioFormat) {
@@ -15,10 +17,12 @@ final class AudioGraph {
         engine.attach(timePitch)
         engine.attach(equalizer)
         engine.attach(reverb)
+        engine.attach(delay)
         engine.connect(player, to: timePitch, format: format)
         engine.connect(timePitch, to: equalizer, format: format)
         timePitch.overlap = 8
-        engine.connect(equalizer, to: reverb, format: format)
+        engine.connect(equalizer, to: delay, format: format)
+        engine.connect(delay, to: reverb, format: format)
         engine.connect(reverb, to: engine.mainMixerNode, format: format)
         reverb.loadFactoryPreset(.smallRoom)
     }
@@ -43,7 +47,17 @@ final class AudioGraph {
         // Keep the same attenuation during A/B comparison. This reserves headroom
         // for positive EQ boosts; it is not a hardware volume limit or a limiter.
         equalizer.globalGain = Float(profile.outputDB - profile.headroomDB)
+        if appliedSpace != profile.reverbSpace {
+            let preset: AVAudioUnitReverbPreset
+            switch profile.reverbSpace { case .room: preset = .smallRoom; case .hall: preset = .mediumHall; case .concertHall: preset = .largeHall }
+            reverb.loadFactoryPreset(preset)
+            appliedSpace = profile.reverbSpace
+        }
         reverb.wetDryMix = bypass ? 0 : Float(profile.ambience)
+        delay.delayTime = profile.echoDelay
+        delay.feedback = Float(profile.echoFeedback)
+        delay.lowPassCutoff = Float(min(6000, sampleRate * 0.45))
+        delay.wetDryMix = bypass ? 0 : Float(profile.echoAmount)
     }
 }
 
@@ -55,7 +69,7 @@ enum AudioFailure: LocalizedError {
         case .emptyFile: return "This recording contains no audio."
         case .renderStalled: return "Audio export stopped making progress. Please try again."
         case .renderFailed: return "The audio engine could not render this recording."
-        case .exportTooLarge: return "This recording is too large for WAV export. Try a shorter recording."
+        case .exportTooLarge: return "This recording is too large for the export renderer. Try a shorter recording."
         }
     }
 }
@@ -92,7 +106,7 @@ struct AudioFiles {
         let file = try AVAudioFile(forReading: input)
         let format = file.processingFormat
         guard file.length > 0 else { throw AudioFailure.emptyFile }
-        let tail = profile.ambience > 0 ? Int64(format.sampleRate * 2) : 0
+        let tail = Int64(ceil(format.sampleRate * profile.effectTailSeconds))
         let contentFrames = Int64(ceil(Double(file.length) / profile.playbackRate))
         let outputFrames = contentFrames + tail
         guard Double(outputFrames) * Double(format.channelCount) * 4 < 4_000_000_000 else { throw AudioFailure.exportTooLarge }

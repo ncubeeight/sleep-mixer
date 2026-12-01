@@ -11,6 +11,7 @@
 		1E2A72DA2055C0D68C136165 /* HushApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8971AB86CEFFE887ADBA66AF /* HushApp.swift */; };
 		2E87B0A11C872B94CB68C93D /* PitchSpeedControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 630C8CB7F87B0C0DD4818944 /* PitchSpeedControls.swift */; };
 		4E517224BE340029DDAF0180 /* AudioExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 991987C50D7501C2160338A9 /* AudioExport.swift */; };
+		75EA75C834309C805DAB970C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E51BBE1652700C0F1667BB41 /* PrivacyInfo.xcprivacy */; };
 		9C9978F5281230B074508389 /* AudioAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 601F33C41582BA8E40D11821 /* AudioAnalysis.swift */; };
 		A0C262E6BCED11408B6405C9 /* PlaybackExportChecks.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE12F7842A3B6D0912C985CF /* PlaybackExportChecks.swift */; };
 		A68C4E1ABE91E6567F036512 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCB2383CFC25C013053A8682 /* RootView.swift */; };
@@ -54,6 +55,7 @@
 		9FC41D757736A41190A074E5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		C5C3A5BEFF5DE473A7609D27 /* AudioChecks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioChecks.swift; sourceTree = "<group>"; };
 		CCB2383CFC25C013053A8682 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		E51BBE1652700C0F1667BB41 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		FE12F7842A3B6D0912C985CF /* PlaybackExportChecks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackExportChecks.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -90,6 +92,7 @@
 				9CDCB26879221A9643E21A09 /* LibraryStore.swift */,
 				877F5F18F199E516E7E2F5D6 /* LibraryView.swift */,
 				630C8CB7F87B0C0DD4818944 /* PitchSpeedControls.swift */,
+				E51BBE1652700C0F1667BB41 /* PrivacyInfo.xcprivacy */,
 				CCB2383CFC25C013053A8682 /* RootView.swift */,
 				9FC41D757736A41190A074E5 /* SettingsView.swift */,
 				16FD6EEA9408251494557141 /* SoundProfile.swift */,
@@ -191,6 +194,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BD223FBBACCFD3693D78A2AE /* Assets.xcassets in Resources */,
+				75EA75C834309C805DAB970C /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -242,13 +246,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 10;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Hush/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Sleep Mixer";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -409,13 +413,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 10;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Hush/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Sleep Mixer";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

@@ -13,3 +13,8 @@ xcuserdata/
 *.p8
 .env
 .env.*
+
+# Release archives and signing exports
+*.xcarchive/
+*.xcarchive.zip
+Distribution/
