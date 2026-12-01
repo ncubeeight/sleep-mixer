@@ -1,0 +1,7 @@
+title: Sleep Mixer
+description: Personal Sound Optimizer for iPhone
+url: https://ncubeeight.github.io
+baseurl: /sleep-mixer
+markdown: kramdown
+permalink: pretty
+exclude: [Gemfile, Gemfile.lock]
