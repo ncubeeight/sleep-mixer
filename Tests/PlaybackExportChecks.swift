@@ -128,6 +128,7 @@ final class PlaybackExportChecks: XCTestCase {
         let dir = try folder(); defer { try? FileManager.default.removeItem(at: dir) }
         let input = try tone(in: dir)
         var p = flat
+        XCTAssertEqual(ReverbSpace.allCases.map(\.suggestedMix), [25, 37.5, 50])
         for space in ReverbSpace.allCases {
             p.selectSpace(space)
             XCTAssertEqual(p.ambience, space.suggestedMix)

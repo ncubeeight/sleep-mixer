@@ -147,7 +147,7 @@ struct StudioView: View {
                                 } label: {
                                     VStack(spacing: 4) {
                                         Text(space.title).font(.caption.weight(.semibold))
-                                        Text("\(Int(space.suggestedMix))%").font(.caption2)
+                                        Text(String(format: "%g%%", space.suggestedMix)).font(.caption2)
                                     }.frame(maxWidth: .infinity).padding(.vertical, 10)
                                         .background(store.profile.reverbSpace == space ? Palette.mint.opacity(0.15) : Palette.background, in: RoundedRectangle(cornerRadius: 10))
                                 }.buttonStyle(.plain).foregroundStyle(Palette.mint)

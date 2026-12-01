@@ -27,7 +27,7 @@ enum ReverbSpace: String, Codable, CaseIterable, Identifiable {
     case room, hall, concertHall
     var id: String { rawValue }
     var title: String { switch self { case .room: return "Room"; case .hall: return "Hall"; case .concertHall: return "Concert Hall" } }
-    var suggestedMix: Double { switch self { case .room: return 25; case .hall: return 60; case .concertHall: return 100 } }
+    var suggestedMix: Double { switch self { case .room: return 25; case .hall: return 37.5; case .concertHall: return 50 } }
     var tailSeconds: Double { switch self { case .room: return 2; case .hall: return 4; case .concertHall: return 6 } }
 }
 
