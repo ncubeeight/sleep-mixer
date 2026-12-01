@@ -1,0 +1,15 @@
+# Local Xcode and build artifacts
+.DS_Store
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xcresult
+*.ipa
+*.dSYM/
+# Local signing and credentials
+*.mobileprovision
+*.p12
+*.p8
+.env
+.env.*
