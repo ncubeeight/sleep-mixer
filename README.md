@@ -24,7 +24,7 @@ The checked-in Xcode project opens without extra dependencies. `project.yml` is 
 
 ## Validation
 
-Build 12 was successfully built, installed and launched on the connected iPhone, and all 14 `HushTests` tests passed on that iPhone on November 30, 2026, with zero failures. Tests cover:
+Build 14 was successfully built, installed and launched on the connected iPhone, and all 14 `HushTests` tests passed on that iPhone on November 30, 2026, with zero failures. Tests cover:
 
 - Six analyzer tests: bright/bass-heavy suggestions, silence, cancellation, custom limits, preserved non-EQ settings, sample-rate/coverage handling, and stereo phase/loudness invariance.
 - Original audio pipeline: settings persistence, mono/stereo inspection, 16-bit WAV, neutral signal preservation, EQ, reverb tail, peak bounds and invalid files.
