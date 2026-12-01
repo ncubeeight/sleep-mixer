@@ -16,7 +16,7 @@ In Studio or Library, choose **Import audio** and select a compatible mono or st
 
 ## Adjusting playback
 
-Choose a preset, then change the sliders while listening. Pitch and speed can move independently using their “Keep fixed” switches. Room, Hall, and Concert Hall select a reverb character and suggested amount. Echo spacing and repeat strength are in Settings.
+Choose a preset, then change the sliders while listening. Pitch and speed can move independently using their “Keep fixed” switches. Room, Hall, and Concert Hall select a reverb character and suggested amount. The Echo decay slider below Echo controls how long repeats linger. Echo spacing is in Settings.
 
 ## Exporting
 
