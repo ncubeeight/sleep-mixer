@@ -63,17 +63,7 @@ struct StudioView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 26) {
-                    HStack(alignment: .center, spacing: 16) {
-                        Text("Personal Sound Optimizer")
-                            .font(.headline)
-                            .foregroundStyle(Palette.mint)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: 0)
-                        Image(systemName: "waveform.path")
-                            .font(.system(size: 28, weight: .ultraLight))
-                            .foregroundStyle(Palette.mint)
-                            .accessibilityHidden(true)
-                    }
+                    BrandedHeader()
                     if let recording = store.selected {
                         PlayerCard(store: store, player: store.player, recording: recording)
                         VStack(alignment: .leading, spacing: 12) {
@@ -139,7 +129,7 @@ struct StudioView: View {
                             labeledSlider("Cutoff", value: profileBinding(\.rumbleFrequency), range: store.profile.rumbleMin...store.profile.rumbleMax, display: store.profile.rumbleFrequency.hertz)
                         }
                         Divider()
-                        labeledSlider("Room Ambiance", value: profileBinding(\.ambience), range: 0...store.profile.ambienceMax, display: "\(Int(store.profile.ambience))%")
+                        labeledSlider("Room Ambiance", value: profileBinding(\.ambience), range: 0...store.profile.ambienceMax, display: "\(Int(store.profile.ambience * 2))%")
                         HStack(alignment: .top, spacing: 8) {
                             ForEach(ReverbSpace.allCases) { space in
                                 Button {
@@ -147,13 +137,13 @@ struct StudioView: View {
                                 } label: {
                                     VStack(spacing: 4) {
                                         Text(space.title).font(.caption.weight(.semibold))
-                                        Text(String(format: "%g%%", space.suggestedMix)).font(.caption2)
+                                        Text(String(format: "%g%%", space.suggestedMix * 2)).font(.caption2)
                                     }.frame(maxWidth: .infinity).padding(.vertical, 10)
                                         .background(store.profile.reverbSpace == space ? Palette.mint.opacity(0.15) : Palette.background, in: RoundedRectangle(cornerRadius: 10))
                                 }.buttonStyle(.plain).foregroundStyle(Palette.mint)
                             }
                         }
-                        Text("\(store.profile.reverbSpace.title) character · 0% is dry, 100% is fully reverberated. Suggestions respect your maximum in Settings.")
+                        Text("\(store.profile.reverbSpace.title) character · From dry to spacious. Suggestions respect your maximum in Settings.")
                             .font(.caption).foregroundStyle(Palette.muted)
                         Divider()
                         labeledSlider("Echo", value: profileBinding(\.echoAmount), range: 0...100, display: "\(Int(store.profile.echoAmount))%")

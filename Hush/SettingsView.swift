@@ -19,7 +19,7 @@ struct SettingsView: View {
                     Text("High-pass filter: reduces content below the selected cutoff.").font(.caption).foregroundStyle(Palette.muted)
                 }
                 Section("Ambience range") {
-                    labeledSlider("Maximum wet mix", value: profileBinding(\.ambienceMax), range: 1...100, display: "\(Int(store.profile.ambienceMax))%")
+                    labeledSlider("Maximum ambiance", value: profileBinding(\.ambienceMax), range: 1...50, display: "\(Int(store.profile.ambienceMax * 2))%")
                 }
                 Section("Echo timing & repeats") {
                     labeledSlider("Echo spacing", value: profileBinding(\.echoDelay), range: 0.05...1, display: "\(Int(store.profile.echoDelay * 1000)) ms")

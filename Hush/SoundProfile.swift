@@ -42,7 +42,7 @@ struct SoundProfile: Codable, Equatable {
     var rumbleMin: Double = 20
     var rumbleMax: Double = 180
     var ambience: Double = 4
-    var ambienceMax: Double = 100
+    var ambienceMax: Double = 50
     var reverbSpace: ReverbSpace = .room
     var echoAmount: Double = 0
     var echoDelay: Double = 0.25
@@ -53,7 +53,7 @@ struct SoundProfile: Codable, Equatable {
     var playbackRate: Double = 1
     var holdSpeedWhenPitchChanges = true
     var holdPitchWhenSpeedChanges = true
-    var schemaVersion = 3
+    var schemaVersion = 4
 
     init() {}
 
@@ -88,6 +88,7 @@ struct SoundProfile: Codable, Equatable {
             for i in bands.indices { bands[i].gainMax = 24 }
         }
         if (try c.decodeIfPresent(Int.self, forKey: .schemaVersion) ?? 1) < 3 { ambienceMax = 100 }
+        if (try c.decodeIfPresent(Int.self, forKey: .schemaVersion) ?? 1) < 4 { ambienceMax = min(50, ambienceMax) }
         validate()
     }
 
@@ -141,7 +142,7 @@ struct SoundProfile: Codable, Equatable {
         rumbleMin = rumbleMin.finiteClamped(20...190, fallback: 20)
         rumbleMax = rumbleMax.finiteClamped((rumbleMin + 10)...300, fallback: 180)
         rumbleFrequency = rumbleFrequency.finiteClamped(rumbleMin...rumbleMax, fallback: 45)
-        ambienceMax = ambienceMax.finiteClamped(1...100, fallback: 100)
+        ambienceMax = ambienceMax.finiteClamped(1...50, fallback: 50)
         echoAmount = echoAmount.finiteClamped(0...100, fallback: 0)
         echoDelay = echoDelay.finiteClamped(0.05...1, fallback: 0.25)
         echoFeedback = echoFeedback.finiteClamped(0...70, fallback: 25)

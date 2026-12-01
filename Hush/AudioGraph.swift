@@ -53,7 +53,8 @@ final class AudioGraph {
             reverb.loadFactoryPreset(preset)
             appliedSpace = profile.reverbSpace
         }
-        reverb.wetDryMix = bypass ? 0 : Float(profile.ambience)
+        // The UI presents 0–100%; full scale is capped at a 50% wet mix.
+        reverb.wetDryMix = bypass ? 0 : Float(min(50, max(0, profile.ambience)))
         delay.delayTime = profile.echoDelay
         delay.feedback = Float(profile.echoFeedback)
         delay.lowPassCutoff = Float(min(6000, sampleRate * 0.45))

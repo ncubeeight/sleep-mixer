@@ -69,7 +69,7 @@ final class PlaybackExportChecks: XCTestCase {
         json["bands"] = bands; json["ambienceMax"] = 25
         let migrated = try JSONDecoder().decode(SoundProfile.self, from: JSONSerialization.data(withJSONObject: json))
         XCTAssertEqual(migrated.bands.map(\.gainMax), [24, 24, 24])
-        XCTAssertEqual(migrated.ambienceMax, 100)
+        XCTAssertEqual(migrated.ambienceMax, 50)
         XCTAssertEqual(migrated.bands[0].gain, 4); XCTAssertEqual(migrated.ambience, 12)
         XCTAssertEqual(migrated.pitchSemitones, 0); XCTAssertEqual(migrated.playbackRate, 1)
         p.setPitch(5); XCTAssertEqual(p.playbackRate, 1)
@@ -133,6 +133,12 @@ final class PlaybackExportChecks: XCTestCase {
             p.selectSpace(space)
             XCTAssertEqual(p.ambience, space.suggestedMix)
             p.ambience = 100
+            p.validate()
+            XCTAssertEqual(p.ambience, 50, "Full-scale UI must never exceed 50% wet mix")
+            let graph = AudioGraph(format: AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 1)!)
+            var unvalidated = p; unvalidated.ambience = 100
+            graph.apply(unvalidated)
+            XCTAssertEqual(graph.reverb.wetDryMix, 50)
             let output = dir.appendingPathComponent(space.rawValue + ".wav")
             try AudioFiles.export(input: input, destination: output, profile: p, progress: { _ in })
             let file = try AVAudioFile(forReading: output)

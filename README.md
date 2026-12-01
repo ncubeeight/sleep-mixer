@@ -7,7 +7,7 @@ The installed app is named **Sleep Mixer**. The Xcode project and bundle identif
 ## Use it
 
 1. Open **Import audio** in Studio or Library and choose a mono or stereo recording from Files. WAV, M4A, MP3, AIFF and CAF work when the file's codec is supported by iOS. Protected media cannot be imported.
-2. Play the recording and adjust **Warmth**, **Treble boost**, **Ambiance crispness**, **Rumble filter**, **Room Ambiance**, and **Output level**. The three EQ bands allow boosts up to +24 dB; Room Ambiance goes up to 100%, with Room (25%), Hall (37.5%), and Concert Hall (50%) suggestions that select the corresponding acoustic space. Echo has a separate 0–100% control and an Echo decay slider directly below it (0–70% repeat strength). Settings provides 50–1000 ms echo spacing. Pitch spans −12 to +12 semitones, and playback speed spans 0.50× to 2.00×. Each has a switch to hold the other fixed; disabling it links the two like a tape recording.
+2. Play the recording and adjust **Warmth**, **Treble boost**, **Ambiance crispness**, **Rumble filter**, **Room Ambiance**, and **Output level**. The three EQ bands allow boosts up to +24 dB; Room Ambiance uses a 0–100% display scale capped at 50% actual wet mix, with Room (50%), Hall (75%), and Concert Hall (100%) suggestions that select the corresponding acoustic space. Echo has a separate 0–100% control and an Echo decay slider directly below it (0–70% repeat strength). Settings provides 50–1000 ms echo spacing. Pitch spans −12 to +12 semitones, and playback speed spans 0.50× to 2.00×. Each has a switch to hold the other fixed; disabling it links the two like a tape recording.
 3. Tap **Analyze & Suggest EQ** for a proposed EQ based on the recording’s frequency balance. Review the measured tendencies and suggested values, then apply or keep your settings. After applying, adjust any slider or use **Undo suggestion** before making further changes.
 4. Open **Settings** to edit each band's frequency and allowed frequency/gain range, the detail band's bandwidth, and the rumble/ambience limits. Settings persist across launches.
 5. Try one of the nine presets in the 3 × 3 **Find your feeling** pad or save your own. Saved presets include the entire settings profile.
@@ -24,11 +24,11 @@ The checked-in Xcode project opens without extra dependencies. `project.yml` is 
 
 ## Validation
 
-Build 10 was successfully built and all 14 `HushTests` tests passed on that iPhone on November 30, 2026, with zero failures. Tests cover:
+Build 12 was successfully built, installed and launched on the connected iPhone, and all 14 `HushTests` tests passed on that iPhone on November 30, 2026, with zero failures. Tests cover:
 
 - Six analyzer tests: bright/bass-heavy suggestions, silence, cancellation, custom limits, preserved non-EQ settings, sample-rate/coverage handling, and stereo phase/loudness invariance.
 - Original audio pipeline: settings persistence, mono/stereo inspection, 16-bit WAV, neutral signal preservation, EQ, reverb tail, peak bounds and invalid files.
-- New playback/export tests: legacy profile migration, pitch/speed locks and coupling limits, all nine presets, measured pitch and duration at five speed/pitch combinations, processed mono/stereo AAC MP4 with no video track, cancelled export cleanup, full-wet Room/Hall/Concert Hall reverb, and measured echo timing/decay.
+- New playback/export tests: legacy profile migration, pitch/speed locks and coupling limits, all nine presets, measured pitch and duration at five speed/pitch combinations, processed mono/stereo AAC MP4 with no video track, cancelled export cleanup, maximum-strength Room/Hall/Concert Hall reverb, and measured echo timing/decay.
 
 Run these tests with Product → Test (⌘U).
 
@@ -85,4 +85,8 @@ The repository is public at https://github.com/ncubeeight/sleep-mixer. GitHub Pa
 - Privacy policy: https://ncubeeight.github.io/sleep-mixer/privacy/
 - Support: https://ncubeeight.github.io/sleep-mixer/support/
 
-The App Store listing name is **Sleep Mixer: Sound Optimizer**; the installed display name remains **Sleep Mixer**. Build 12 adds the required-reason privacy manifest (UserDefaults for app preferences), declares no non-exempt encryption, and includes full iPad orientation support. Release archives and signing material are excluded from Git.
+The App Store listing name is **Sleep Mixer: Sound Optimizer**; the installed display name remains **Sleep Mixer**. Build 14 adds the required-reason privacy manifest (UserDefaults for app preferences), declares no non-exempt encryption, and includes full iPad orientation support. Release archives and signing material are excluded from Git.
+
+The Studio header uses the wordmark-and-wave portion of `SleepMixerHeader` through a responsive SwiftUI crop. The approved moon-eye app icon remains in place.
+
+Reverb display values are twice the underlying wet mix: Room 50% = 25% wet, Hall 75% = 37.5% wet, Concert Hall 100% = 50% wet. Both profile validation and the audio graph enforce the 50% wet ceiling. Older stored profiles are clamped to that ceiling.

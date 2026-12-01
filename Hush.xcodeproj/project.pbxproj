@@ -11,6 +11,7 @@
 		1E2A72DA2055C0D68C136165 /* HushApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8971AB86CEFFE887ADBA66AF /* HushApp.swift */; };
 		2E87B0A11C872B94CB68C93D /* PitchSpeedControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 630C8CB7F87B0C0DD4818944 /* PitchSpeedControls.swift */; };
 		4E517224BE340029DDAF0180 /* AudioExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 991987C50D7501C2160338A9 /* AudioExport.swift */; };
+		6BC66481F894E4293A4CBA8E /* BrandedHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01F4575C8361131123DA5EAB /* BrandedHeader.swift */; };
 		75EA75C834309C805DAB970C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E51BBE1652700C0F1667BB41 /* PrivacyInfo.xcprivacy */; };
 		9C9978F5281230B074508389 /* AudioAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 601F33C41582BA8E40D11821 /* AudioAnalysis.swift */; };
 		A0C262E6BCED11408B6405C9 /* PlaybackExportChecks.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE12F7842A3B6D0912C985CF /* PlaybackExportChecks.swift */; };
@@ -37,6 +38,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		01F4575C8361131123DA5EAB /* BrandedHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandedHeader.swift; sourceTree = "<group>"; };
 		16FD6EEA9408251494557141 /* SoundProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundProfile.swift; sourceTree = "<group>"; };
 		18DF4594C7A18174F76068FA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2490225A1F7A1A5EA1110997 /* AudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
@@ -87,6 +89,7 @@
 				991987C50D7501C2160338A9 /* AudioExport.swift */,
 				80B895768216962E4DD3E872 /* AudioGraph.swift */,
 				2490225A1F7A1A5EA1110997 /* AudioPlayer.swift */,
+				01F4575C8361131123DA5EAB /* BrandedHeader.swift */,
 				8971AB86CEFFE887ADBA66AF /* HushApp.swift */,
 				9AB8DFF796BBD9EF5E24F5F9 /* Info.plist */,
 				9CDCB26879221A9643E21A09 /* LibraryStore.swift */,
@@ -209,6 +212,7 @@
 				4E517224BE340029DDAF0180 /* AudioExport.swift in Sources */,
 				ED440066794E118889557DDF /* AudioGraph.swift in Sources */,
 				F902568F02918E0A543A39E8 /* AudioPlayer.swift in Sources */,
+				6BC66481F894E4293A4CBA8E /* BrandedHeader.swift in Sources */,
 				1E2A72DA2055C0D68C136165 /* HushApp.swift in Sources */,
 				C0A5D29253BFDEBF043EA257 /* LibraryStore.swift in Sources */,
 				BAA97070F42C77E9E1A2CD6B /* LibraryView.swift in Sources */,
@@ -246,7 +250,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 14;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Hush/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Sleep Mixer";
@@ -413,7 +417,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 14;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Hush/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Sleep Mixer";
