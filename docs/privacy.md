@@ -2,12 +2,12 @@
 layout: default
 title: Privacy policy
 permalink: /privacy/
-description: How Sleep Mixer handles imported audio, settings, exports, and beta feedback.
+description: How Sleep Mixer handles imported audio, settings, exports, support requests, and diagnostics.
 ---
 <p class="eyebrow">Sleep Mixer</p>
 # Privacy policy
 
-Effective November 30, 2026
+Effective December 2, 2026
 
 Sleep Mixer is a personal audio adjustment app. Its audio import, playback, equalization, analysis, pitch and speed adjustments, reverb, echo, and export run on your device. The app does not require an account, include advertising or third-party analytics, or send your recordings to the developer.
 
@@ -27,11 +27,11 @@ Imported recordings and preferences remain in the app until you remove them or d
 
 The app's local data may be included in iCloud or computer device backups according to your Apple and device settings. Offloading the app can retain its data. Manage backups and copies saved to other services through those services.
 
-## TestFlight and diagnostic feedback
+## Diagnostics and feedback
 
-If you install a beta through TestFlight, Apple processes beta testing information under its own policies and may make usage, crash, device, installation, and feedback information available to the developer. Information you submit in feedback, including screenshots and contact details, may also be shared with the developer. We use beta feedback and diagnostics to investigate problems, support testers, and improve Sleep Mixer. They are not used for advertising or tracking across apps.
+Depending on your device's analytics-sharing settings, Apple may provide the developer with crash information and app usage statistics in aggregated or non-personally identifying form. Apple manages this collection and sharing under its own policies. See [Apple's App Analytics & Privacy information](https://www.apple.com/legal/privacy/data/en/app-analytics/) for details and controls.
 
-See [Apple's TestFlight & Privacy information](https://www.apple.com/legal/privacy/data/en/test-flight/) for details, including how to manage information held by Apple. Avoid including private recordings or personal information in screenshots or feedback unless you intend to share them.
+If you send us a support request or feedback, we receive the information you choose to include, such as your message, screenshots, and contact details. We use feedback and diagnostics to investigate problems, respond to requests, and improve Sleep Mixer, not for advertising or tracking across apps. Avoid including private recordings or personal information in screenshots or feedback unless you intend to share them.
 
 ## This website and support
 
