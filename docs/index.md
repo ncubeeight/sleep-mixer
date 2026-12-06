@@ -9,7 +9,7 @@ description: Shape your audio on iPhone and iPad with live EQ, custom loops, ind
 
 <p class="intro">Make time for the details in your favorite recordings, podcasts, music, and ASMR. Shape your sound with live EQ, custom loops, pitch, playback speed, reverb, and echo—all processed on your iPhone or iPad.</p>
 
-<div class="actions"><a class="button primary" href="{{ '/privacy/' | relative_url }}">Read our privacy policy</a><a class="button" href="{{ '/support/' | relative_url }}">Get support</a></div>
+<div class="actions"><a class="button primary" href="https://apps.apple.com/app/id6841234823" aria-label="Download Sleep Mixer: Sound Optimizer on the App Store">Download on the App Store</a><a class="button" href="{{ '/privacy/' | relative_url }}">Read our privacy policy</a><a class="button" href="{{ '/support/' | relative_url }}">Get support</a></div>
 
 ## Replay the part you want to hear
 
